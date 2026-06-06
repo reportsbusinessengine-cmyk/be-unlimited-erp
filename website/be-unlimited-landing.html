@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BE Unlimited ERP — منصة إدارة الأعمال الذكية للشركات المصرية</title>
+<meta name="description" content="نظام ERP متكامل بالذكاء الاصطناعي — محاسبة، مخازن، مبيعات، أسطول، موارد بشرية. متوافق مع هيئة الضرائب المصرية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM — Dark Enterprise + Egyptian Gold
+═══════════════════════════════════════════════════════ */
+:root {
+  --ink:      #03080f;
+  --deep:     #060e1c;
+  --surface:  #0b1628;
+  --panel:    #0f1e35;
+  --border:   rgba(255,255,255,.07);
+  --blue:     #1a6bff;
+  --blue-lt:  #4d8fff;
+  --gold:     #e8a020;
+  --gold-lt:  #f5c050;
+  --green:    #00c896;
+  --red:      #ff3d5a;
+  --text:     #ddeeff;
+  --muted:    #5a7da0;
+  --font:     'Cairo', sans-serif;
+  --mono:     'IBM Plex Mono', monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--ink);color:var(--text);overflow-x:hidden;direction:rtl}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ── Selection ── */
+::selection{background:var(--blue);color:#fff}
+
+/* ── Background Layers ── */
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(26,107,255,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(26,107,255,.04) 1px,transparent 1px);
+  background-size:56px 56px}
+
+.bg-glow-1{position:fixed;top:-20%;right:-10%;width:800px;height:800px;
+  border-radius:50%;background:radial-gradient(circle,rgba(26,107,255,.12) 0%,transparent 70%);
+  pointer-events:none;z-index:0;animation:driftA 20s ease-in-out infinite}
+.bg-glow-2{position:fixed;bottom:-20%;left:-10%;width:600px;height:600px;
+  border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.08) 0%,transparent 70%);
+  pointer-events:none;z-index:0;animation:driftB 25s ease-in-out infinite}
+
+@keyframes driftA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5%,5%) scale(1.1)}}
+@keyframes driftB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5%,-5%) scale(1.08)}}
+
+/* ── Layout ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.rel{position:relative;z-index:1}
+
+/* ══════════════════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════════════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(3,8,15,.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);padding:14px 0;
+  transition:all .3s}
+.nav-inner{display:flex;align-items:center;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-left:auto}
+.nav-logo img{width:38px;height:38px;object-fit:contain;
+  filter:drop-shadow(0 0 10px rgba(26,107,255,.6));
+  animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.nav-brand{font-size:18px;font-weight:900;letter-spacing:.5px;
+  background:linear-gradient(135deg,#fff,var(--blue-lt) 50%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:6px;margin-right:auto}
+.nav-link{color:var(--muted);font-size:13px;font-weight:500;text-decoration:none;
+  padding:7px 14px;border-radius:8px;transition:all .2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.nav-cta{background:var(--blue);color:#fff;border:none;border-radius:9px;
+  padding:9px 20px;font-family:var(--font);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .25s;text-decoration:none;
+  box-shadow:0 4px 20px rgba(26,107,255,.35)}
+.nav-cta:hover{background:var(--blue-lt);transform:translateY(-1px);box-shadow:0 6px 28px rgba(26,107,255,.5)}
+.nav-mobile-btn{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:6px}
+
+/* ══════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:120px 24px 80px;text-align:center;position:relative;z-index:1}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,160,32,.1);border:1px solid rgba(232,160,32,.3);
+  border-radius:30px;padding:6px 16px;font-size:12px;color:var(--gold-lt);
+  font-weight:600;letter-spacing:1px;margin-bottom:28px;
+  animation:fadeUp .6s ease .2s both}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+.hero-title{font-size:clamp(38px,6vw,76px);font-weight:900;line-height:1.1;
+  letter-spacing:-1px;margin-bottom:16px;animation:fadeUp .7s ease .3s both;opacity:0}
+.hero-title span{background:linear-gradient(135deg,var(--blue-lt),#6eb4ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(16px,2.5vw,22px);color:var(--muted);max-width:680px;
+  line-height:1.6;margin-bottom:40px;font-weight:400;animation:fadeUp .7s ease .4s both;opacity:0}
+
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:60px;animation:fadeUp .7s ease .5s both;opacity:0}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--blue);
+  color:#fff;border:none;border-radius:11px;padding:14px 28px;font-family:var(--font);
+  font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;
+  box-shadow:0 6px 30px rgba(26,107,255,.4)}
+.btn-primary:hover{background:var(--blue-lt);transform:translateY(-2px);box-shadow:0 10px 40px rgba(26,107,255,.55)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.06);color:var(--text);
+  border:1px solid rgba(255,255,255,.12);border-radius:11px;
+  padding:14px 28px;font-family:var(--font);font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .25s;text-decoration:none}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+/* Trusted by */
+.trusted{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);animation:fadeUp .7s ease .6s both;opacity:0}
+.trusted-logos{display:flex;gap:20px;align-items:center}
+.trusted-logo{background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:8px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--muted)}
+
+/* Dashboard Preview */
+.hero-dashboard{margin-top:64px;position:relative;animation:fadeUp .8s ease .7s both;opacity:0}
+.dashboard-frame{background:var(--surface);border:1px solid rgba(26,107,255,.2);
+  border-radius:18px;padding:20px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(26,107,255,.1);
+  overflow:hidden;position:relative}
+.dashboard-frame::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue))}
+
+.dash-topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;
+  border-bottom:1px solid var(--border)}
+.dash-dots{display:flex;gap:6px}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff3d5a}.d2{background:var(--gold)}.d3{background:var(--green)}
+.dash-title{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.dash-status{margin-right:auto;display:flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--green);font-weight:600}
+.dash-status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 2s infinite}
+
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.dash-kpi{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:14px;position:relative;overflow:hidden}
+.dash-kpi::before{content:'';position:absolute;top:0;right:0;width:100%;height:2px;background:var(--kc)}
+.dash-kpi-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.dash-kpi-lbl{font-size:10px;color:var(--muted);margin-top:3px}
+.dash-kpi-chg{font-size:10px;font-weight:700;margin-top:6px;
+  padding:2px 6px;border-radius:10px;display:inline-block}
+.up{background:rgba(0,200,150,.15);color:var(--green)}
+.dn{background:rgba(255,61,90,.15);color:var(--red)}
+
+.dash-body{display:grid;grid-template-columns:1fr 200px;gap:12px}
+.dash-chart{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+.chart-title{font-size:11px;font-weight:700;margin-bottom:12px;color:var(--muted)}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+.chart-bar{flex:1;border-radius:3px 3px 0 0;min-width:8px;transition:height 1s ease}
+.bar-b{background:linear-gradient(180deg,var(--blue-lt),var(--blue))}
+.bar-g{background:linear-gradient(180deg,var(--gold-lt),var(--gold))}
+
+.dash-alerts{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px}
+.alert-item-d{display:flex;align-items:flex-start;gap:7px;
+  padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:10px}
+.alert-item-d:last-child{border-bottom:none}
+.alert-dot-d{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px}
+
+/* ══════════════════════════════════════════════════════
+   SECTIONS COMMON
+══════════════════════════════════════════════════════ */
+section{padding:100px 0;position:relative;z-index:1}
+.section-badge{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(26,107,255,.08);border:1px solid rgba(26,107,255,.2);
+  border-radius:30px;padding:5px 14px;font-size:11px;color:var(--blue-lt);
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.section-title{font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.15;
+  letter-spacing:-.5px;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.65;max-width:600px}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+.gold{color:var(--gold-lt)}
+.blue{color:var(--blue-lt)}
+
+/* ══════════════════════════════════════════════════════
+   MODULES
+══════════════════════════════════════════════════════ */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;margin-top:56px}
+.module-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:22px;cursor:pointer;transition:all .3s ease;
+  position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(var(--mc-rgb),0.08) 0%,transparent 60%);
+  opacity:0;transition:opacity .3s}
+.module-card:hover{border-color:var(--mc);transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,.3),0 0 24px rgba(var(--mc-rgb),.15)}
+.module-card:hover::before{opacity:1}
+.module-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.module-icon{width:44px;height:44px;border-radius:11px;display:flex;
+  align-items:center;justify-content:center;font-size:22px;
+  background:rgba(var(--mc-rgb),.1);border:1px solid rgba(var(--mc-rgb),.2);
+  transition:all .3s}
+.module-card:hover .module-icon{background:rgba(var(--mc-rgb),.2);
+  box-shadow:0 0 16px rgba(var(--mc-rgb),.3);transform:scale(1.08)}
+.module-name{font-size:14px;font-weight:700}
+.module-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.module-tag{margin-top:12px;display:inline-block;font-size:10px;font-weight:700;
+  padding:3px 9px;border-radius:20px;background:rgba(var(--mc-rgb),.12);color:var(--mc)}
+
+/* ══════════════════════════════════════════════════════
+   EGYPT COMPLIANCE
+══════════════════════════════════════════════════════ */
+.compliance-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.compliance-list{display:flex;flex-direction:column;gap:14px}
+.compliance-item{display:flex;align-items:flex-start;gap:14px;
+  padding:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;transition:border-color .2s}
+.compliance-item:hover{border-color:rgba(232,160,32,.3)}
+.compliance-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  background:rgba(232,160,32,.1);border:1px solid rgba(232,160,32,.2);
+  display:flex;align-items:center;justify-content:center;font-size:20px}
+.compliance-text strong{display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+.compliance-text span{font-size:12px;color:var(--muted);line-height:1.5}
+.compliance-visual{background:var(--surface);border:1px solid rgba(232,160,32,.2);
+  border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.compliance-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt),var(--gold))}
+.eta-badge{background:rgba(232,160,32,.08);border:1px solid rgba(232,160,32,.2);
+  border-radius:10px;padding:16px;margin-bottom:12px;text-align:center}
+.eta-badge-title{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:4px}
+.eta-badge-val{font-size:24px;font-weight:900;color:var(--gold-lt)}
+.eta-items{display:flex;flex-direction:column;gap:10px}
+.eta-item{display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:7px}
+.eta-item-val{font-weight:700;color:var(--gold-lt);font-family:var(--mono)}
+
+/* ══════════════════════════════════════════════════════
+   AI FEATURES
+══════════════════════════════════════════════════════ */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.ai-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:24px;position:relative;overflow:hidden;
+  transition:all .3s}
+.ai-card:hover{border-color:rgba(26,107,255,.35);transform:translateY(-3px);
+  box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.ai-card-accent{position:absolute;top:0;right:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--blue),transparent)}
+.ai-card-num{font-family:var(--mono);font-size:11px;color:var(--blue-lt);
+  font-weight:600;letter-spacing:2px;margin-bottom:12px}
+.ai-card-title{font-size:16px;font-weight:800;margin-bottom:8px}
+.ai-card-desc{font-size:12px;color:var(--muted);line-height:1.65}
+.ai-example{margin-top:14px;background:rgba(26,107,255,.06);
+  border:1px solid rgba(26,107,255,.15);border-radius:8px;
+  padding:10px 12px;font-size:11px;font-family:var(--mono);color:var(--blue-lt)}
+
+/* ══════════════════════════════════════════════════════
+   INDUSTRIES
+══════════════════════════════════════════════════════ */
+.industries-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;margin-top:56px}
+.industry-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:24px 20px;text-align:center;cursor:pointer;
+  transition:all .3s}
+.industry-card:hover{border-color:var(--blue);transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.industry-icon{font-size:36px;margin-bottom:12px}
+.industry-name{font-size:14px;font-weight:700;margin-bottom:5px}
+.industry-desc{font-size:11px;color:var(--muted)}
+
+/* ══════════════════════════════════════════════════════
+   STATS
+══════════════════════════════════════════════════════ */
+.stats-section{background:var(--surface);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{padding:48px 32px;text-align:center;border-left:1px solid var(--border)}
+.stat-item:last-child{border-left:none}
+.stat-val{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1;
+  margin-bottom:6px;font-variant-numeric:tabular-nums}
+.stat-lbl{font-size:13px;color:var(--muted);font-weight:500}
+
+/* ══════════════════════════════════════════════════════
+   PRICING
+══════════════════════════════════════════════════════ */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px;align-items:start}
+.pricing-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:28px;position:relative;transition:all .3s}
+.pricing-card.popular{border-color:rgba(26,107,255,.4);
+  box-shadow:0 0 40px rgba(26,107,255,.1)}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,.3)}
+.popular-badge{position:absolute;top:-12px;right:50%;transform:translateX(50%);
+  background:var(--blue);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:13px;font-weight:700;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.plan-price{font-size:34px;font-weight:900;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.plan-period{font-size:12px;color:var(--muted);margin-bottom:20px}
+.plan-features{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.plan-feature{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.plan-feature-icon{color:var(--green);font-size:13px;flex-shrink:0}
+.plan-feature.disabled{opacity:.4}
+.plan-feature.disabled .plan-feature-icon{color:var(--muted)}
+.btn-plan{width:100%;padding:11px;border-radius:9px;border:none;
+  font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-plan-primary{background:var(--blue);color:#fff}
+.btn-plan-primary:hover{background:var(--blue-lt)}
+.btn-plan-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-plan-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+
+/* ══════════════════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════════════════ */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.testimonial-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:24px;transition:all .3s}
+.testimonial-card:hover{border-color:rgba(26,107,255,.25)}
+.testimonial-quote{font-size:32px;color:var(--blue);line-height:1;margin-bottom:12px}
+.testimonial-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.testimonial-avatar{width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.testimonial-name{font-size:13px;font-weight:700}
+.testimonial-role{font-size:11px;color:var(--muted)}
+.testimonial-stars{color:var(--gold);font-size:12px;margin-top:3px}
+
+/* ══════════════════════════════════════════════════════
+   DEMO CTA
+══════════════════════════════════════════════════════ */
+.cta-section{text-align:center;padding:100px 24px}
+.cta-box{max-width:800px;margin:0 auto;background:var(--surface);
+  border:1px solid rgba(26,107,255,.25);border-radius:24px;
+  padding:64px 48px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue))}
+.cta-box-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:500px;height:300px;background:radial-gradient(circle,rgba(26,107,255,.08) 0%,transparent 70%);
+  pointer-events:none}
+.cta-title{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.15;margin-bottom:16px}
+.cta-sub{font-size:15px;color:var(--muted);margin-bottom:36px;line-height:1.65}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.cta-trust{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:16px;justify-content:center}
+.cta-trust-item{display:flex;align-items:center;gap:5px}
+
+/* ══════════════════════════════════════════════════════
+   LEAD FORM
+══════════════════════════════════════════════════════ */
+.lead-section{background:var(--surface);border-top:1px solid var(--border)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.lead-form{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:32px}
+.form-title{font-size:20px;font-weight:800;margin-bottom:6px}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-label{font-size:11px;font-weight:600;color:var(--muted)}
+.form-input{background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:9px;padding:10px 14px;color:var(--text);font-size:13px;
+  font-family:var(--font);outline:none;direction:rtl;width:100%;
+  transition:border-color .2s,box-shadow .2s}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,107,255,.12)}
+.form-select{background:var(--panel);border:1px solid var(--border);
+  border-radius:9px;padding:10px 14px;color:var(--text);font-size:13px;
+  font-family:var(--font);outline:none;direction:rtl;width:100%;cursor:pointer}
+.form-submit{width:100%;padding:13px;background:var(--blue);color:#fff;
+  border:none;border-radius:10px;font-family:var(--font);font-size:15px;
+  font-weight:700;cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 20px rgba(26,107,255,.35)}
+.form-submit:hover{background:var(--blue-lt);transform:translateY(-1px)}
+.form-success{display:none;text-align:center;padding:24px;color:var(--green);font-weight:700}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════ */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand img{width:44px;margin-bottom:12px;
+  filter:drop-shadow(0 0 10px rgba(26,107,255,.5))}
+.footer-brand-name{font-size:18px;font-weight:900;
+  background:linear-gradient(135deg,#fff,var(--blue-lt));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+.footer-brand-desc{font-size:12px;color:var(--muted);line-height:1.65;max-width:260px}
+.footer-col-title{font-size:12px;font-weight:700;color:var(--text);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-link{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-link:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted);flex-wrap:wrap;gap:12px}
+.footer-badges{display:flex;gap:8px}
+.footer-badge{background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:6px;padding:4px 10px;font-size:10px;font-weight:600}
+.footer-badge.gold{border-color:rgba(232,160,32,.2);color:var(--gold)}
+.footer-badge.blue{border-color:rgba(26,107,255,.2);color:var(--blue-lt)}
+
+/* ══════════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Ticker */
+.ticker-wrap{overflow:hidden;white-space:nowrap;padding:14px 0;
+  background:rgba(26,107,255,.05);border-top:1px solid rgba(26,107,255,.1);
+  border-bottom:1px solid rgba(26,107,255,.1)}
+.ticker{display:inline-block;animation:ticker 30s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;
+  margin-left:56px;font-size:12px;font-family:var(--mono);color:var(--blue-lt)}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:var(--green)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .nav-mobile-btn{display:block}
+  .hero-dashboard{display:none}
+  .dash-kpis{grid-template-columns:1fr 1fr}
+  .compliance-wrap{grid-template-columns:1fr}
+  .ai-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .lead-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-item{border-left:none;border-bottom:1px solid var(--border)}
+}
+@media(max-width:600px){
+  .pricing-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:center}
+  .cta-actions{flex-direction:column;align-items:center}
+  .modules-grid{grid-template-columns:1fr 1fr}
+  .industries-grid{grid-template-columns:1fr 1fr}
+  .ai-grid{grid-template-columns:1fr}
+}
+
+/* Floating WA button */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:800;
+  background:#25d366;border-radius:50%;width:56px;height:56px;
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);cursor:pointer;transition:all .25s;
+  text-decoration:none;animation:bounce 2s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/201000000000?text=أريد عرض تجريبي لنظام BE Unlimited ERP" class="wa-float" target="_blank" title="تواصل واتساب">💬</a>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="logo.png" alt="BE Unlimited" onerror="this.style.display='none'">
+        <span class="nav-brand">BE unlimited</span>
+      </a>
+      <div class="nav-links">
+        <a href="#modules" class="nav-link">الوحدات</a>
+        <a href="#ai" class="nav-link">الذكاء الاصطناعي</a>
+        <a href="#compliance" class="nav-link">الامتثال الضريبي</a>
+        <a href="#pricing" class="nav-link">الأسعار</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </div>
+      <a href="#contact" class="nav-cta">احجز عرضاً مجانياً ←</a>
+      <button class="nav-mobile-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="rel">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      منصة ERP رقم ١ للشركات المصرية
+    </div>
+
+    <h1 class="hero-title">
+      <span>BE Unlimited ERP</span><br>
+      منصة إدارة الأعمال الذكية
+    </h1>
+
+    <p class="hero-sub">
+      نظام إدارة متكامل بالذكاء الاصطناعي للشركات.<br>
+      محاسبة، مخازن، مبيعات، تسويق، أسطول توزيع، موارد بشرية.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">🚀 ابدأ التجربة المجانية</a>
+      <a href="#demo" class="btn-secondary">▶ شاهد العرض التجريبي</a>
+    </div>
+
+    <div class="trusted">
+      <span>موثوق من قِبَل:</span>
+      <div class="trusted-logos">
+        <div class="trusted-logo">شركات التوزيع</div>
+        <div class="trusted-logo">المصانع</div>
+        <div class="trusted-logo">المستشفيات</div>
+        <div class="trusted-logo">شركات المقاولات</div>
+        <div class="trusted-logo">البنوك</div>
+      </div>
+    </div>
+
+    <!-- Dashboard Preview -->
+    <div class="hero-dashboard container" id="demo">
+      <div class="dashboard-frame">
+        <div class="dash-topbar">
+          <div class="dash-dots">
+            <div class="dash-dot d1"></div>
+            <div class="dash-dot d2"></div>
+            <div class="dash-dot d3"></div>
+          </div>
+          <span class="dash-title">be-unlimited.com/dashboard</span>
+          <div class="dash-status">
+            <div class="dash-status-dot"></div>
+            بيانات مباشرة
+          </div>
+        </div>
+        <div class="dash-kpis">
+          <div class="dash-kpi" style="--kc:#1a6bff">
+            <div class="dash-kpi-val">٣.٢ م</div>
+            <div class="dash-kpi-lbl">الإيرادات (جنيه)</div>
+            <span class="dash-kpi-chg up">▲ ١٨.٤٪</span>
+          </div>
+          <div class="dash-kpi" style="--kc:#00c896">
+            <div class="dash-kpi-val">١٢٤٨</div>
+            <div class="dash-kpi-lbl">طلبات اليوم</div>
+            <span class="dash-kpi-chg up">▲ ٧.٢٪</span>
+          </div>
+          <div class="dash-kpi" style="--kc:#e8a020">
+            <div class="dash-kpi-val">٣٢/٤٠</div>
+            <div class="dash-kpi-lbl">أسطول التوزيع</div>
+            <span class="dash-kpi-chg up">▲ ٣.١٪</span>
+          </div>
+          <div class="dash-kpi" style="--kc:#a855f7">
+            <div class="dash-kpi-val">٢٤٠</div>
+            <div class="dash-kpi-lbl">موظفون نشطون</div>
+            <span class="dash-kpi-chg up">▲ ١.٢٪</span>
+          </div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-chart">
+            <div class="chart-title">📊 الأداء المالي — آخر ٦ أشهر</div>
+            <div class="chart-bars" id="heroBars"></div>
+          </div>
+          <div class="dash-alerts">
+            <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--muted)">🔔 تنبيهات ذكية</div>
+            <div class="alert-item-d">
+              <div class="alert-dot-d" style="background:var(--red)"></div>
+              <span style="font-size:10px;color:var(--muted)">مخزون حرج — SKU-003</span>
+            </div>
+            <div class="alert-item-d">
+              <div class="alert-dot-d" style="background:var(--gold)"></div>
+              <span style="font-size:10px;color:var(--muted)">فاتورة متأخرة — ١٢٢ ألف</span>
+            </div>
+            <div class="alert-item-d">
+              <div class="alert-dot-d" style="background:#a855f7"></div>
+              <span style="font-size:10px;color:var(--muted)">موعد ض.ق.م — ١٥ مايو</span>
+            </div>
+            <div class="alert-item-d">
+              <div class="alert-dot-d" style="background:var(--green)"></div>
+              <span style="font-size:10px;color:var(--green)">AI: توقع نمو ١٨٪ هذا الشهر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- ══ STATS ══ -->
+<section class="stats-section">
+  <div class="container rel">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-val" style="color:var(--blue-lt)" data-target="500">0</div>
+        <div class="stat-lbl">شركة تستخدم النظام</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-val" style="color:var(--gold)" data-target="14">0</div>
+        <div class="stat-lbl">وحدة إدارية متكاملة</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-val" style="color:var(--green)" data-target="99">0</div>
+        <div class="stat-lbl">٪ وقت تشغيل مضمون</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-val" style="color:#a855f7" data-target="24">0</div>
+        <div class="stat-lbl">ساعة دعم فني يومياً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODULES ══ -->
+<section id="modules">
+  <div class="container rel">
+    <div class="text-center reveal">
+      <div class="section-badge">⊞ الوحدات</div>
+      <h2 class="section-title">كل ما تحتاجه في مكان واحد</h2>
+      <p class="section-sub">١٤ وحدة إدارية متكاملة تغطي كل جوانب عملك</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card reveal" style="--mc:#1a6bff;--mc-rgb:26,107,255">
+        <div class="module-top"><div class="module-icon">🧾</div><span class="module-name">الحسابات والمحاسبة</span></div>
+        <p class="module-desc">قيد مزدوج حقيقي، شجرة حسابات، قيود تلقائية، قوائم مالية، مراكز تكلفة</p>
+        <span class="module-tag" style="color:#4d8fff">Double Entry</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#00c896;--mc-rgb:0,200,150">
+        <div class="module-top"><div class="module-icon">📦</div><span class="module-name">المخازن والمخزون</span></div>
+        <p class="module-desc">كشف مخزون لحظي، حركات مستودعات، تنبيهات تلقائية، تحويل بين مستودعات</p>
+        <span class="module-tag" style="color:#00c896">Real-time</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#e8a020;--mc-rgb:232,160,32">
+        <div class="module-top"><div class="module-icon">📈</div><span class="module-name">المبيعات والعملاء</span></div>
+        <p class="module-desc">فواتير إلكترونية، CRM متكامل، تتبع الطلبات، تحليل أداء المبيعات</p>
+        <span class="module-tag" style="color:#f5c050">ETA E-Invoice</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#ff3d5a;--mc-rgb:255,61,90">
+        <div class="module-top"><div class="module-icon">🛒</div><span class="module-name">المشتريات والموردون</span></div>
+        <p class="module-desc">أوامر شراء، تقييم موردين، استلام بضاعة، موافقات متعددة المستويات</p>
+        <span class="module-tag" style="color:#ff6b82">Approval Matrix</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#a855f7;--mc-rgb:168,85,247">
+        <div class="module-top"><div class="module-icon">👥</div><span class="module-name">الموارد البشرية</span></div>
+        <p class="module-desc">ملفات موظفين، حضور وانصراف، رواتب تلقائية، إجازات، تأمينات اجتماعية</p>
+        <span class="module-tag" style="color:#c084fc">Auto Payroll</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#38a3ff;--mc-rgb:56,163,255">
+        <div class="module-top"><div class="module-icon">🚚</div><span class="module-name">أسطول التوزيع</span></div>
+        <p class="module-desc">تتبع GPS مباشر، GeoFence، مسارات، توصيلات، تحليل كفاءة السائقين</p>
+        <span class="module-tag" style="color:#38a3ff">Live GPS</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#14b8a6;--mc-rgb:20,184,166">
+        <div class="module-top"><div class="module-icon">🏥</div><span class="module-name">المستشفيات</span></div>
+        <p class="module-desc">ملفات مرضى، مواعيد، جناح، صيدلية، فواتير طبية، تقارير طبية</p>
+        <span class="module-tag" style="color:#14b8a6">Healthcare</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#ef4444;--mc-rgb:239,68,68">
+        <div class="module-top"><div class="module-icon">🏗️</div><span class="module-name">المقاولات والمشاريع</span></div>
+        <p class="module-desc">تكاليف مشاريع، مراحل تنفيذ، جداول زمنية، مقايسات، تحليل الانحرافات</p>
+        <span class="module-tag" style="color:#f87171">Project Costing</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#f59e0b;--mc-rgb:245,158,11">
+        <div class="module-top"><div class="module-icon">🏭</div><span class="module-name">الإنتاج والمصانع</span></div>
+        <p class="module-desc">أوامر إنتاج، خطوط تصنيع، تكلفة المنتج، جودة، عيوب إنتاج</p>
+        <span class="module-tag" style="color:#fbbf24">Manufacturing</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#6366f1;--mc-rgb:99,102,241">
+        <div class="module-top"><div class="module-icon">📊</div><span class="module-name">الميزانية والتخطيط</span></div>
+        <p class="module-desc">ميزانيات سنوية، مراكز تكلفة، مقارنة فعلي/مخطط، تحليل انحرافات</p>
+        <span class="module-tag" style="color:#818cf8">Budget Control</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#ec4899;--mc-rgb:236,72,153">
+        <div class="module-top"><div class="module-icon">📣</div><span class="module-name">التسويق والحملات</span></div>
+        <p class="module-desc">إدارة حملات، تتبع عملاء المحتملين، تحليل ROI، ربط بالمبيعات</p>
+        <span class="module-tag" style="color:#f472b6">CRM + Marketing</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#22d3ee;--mc-rgb:34,211,238">
+        <div class="module-top"><div class="module-icon">🏦</div><span class="module-name">الخزينة والبنوك</span></div>
+        <p class="module-desc">أرصدة بنكية، تسويات، تحويلات، تدفق نقدي، تحليل سيولة</p>
+        <span class="module-tag" style="color:#22d3ee">Cash Management</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#84cc16;--mc-rgb:132,204,22">
+        <div class="module-top"><div class="module-icon">🏢</div><span class="module-name">إدارة الفروع</span></div>
+        <p class="module-desc">محاسبة متعددة الفروع، صلاحيات منفصلة، تقارير موحدة، Multi-tenant</p>
+        <span class="module-tag" style="color:#a3e635">Multi-Branch</span>
+      </div>
+      <div class="module-card reveal" style="--mc:#1a6bff;--mc-rgb:26,107,255">
+        <div class="module-top"><div class="module-icon">🔔</div><span class="module-name">الإشعارات المباشرة</span></div>
+        <p class="module-desc">WebSocket لحظي، تنبيهات ذكية، تاريخ الإشعارات، إشعارات موبايل</p>
+        <span class="module-tag" style="color:#4d8fff">Real-Time WS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EGYPT COMPLIANCE ══ -->
+<section id="compliance" style="background:linear-gradient(180deg,transparent,rgba(11,22,40,.5),transparent)">
+  <div class="container rel">
+    <div class="reveal">
+      <div class="section-badge" style="background:rgba(232,160,32,.08);border-color:rgba(232,160,32,.2);color:var(--gold-lt)">🇪🇬 الامتثال الضريبي</div>
+      <h2 class="section-title">متوافق ١٠٠٪ مع<br><span class="gold">هيئة الضرائب المصرية</span></h2>
+      <p class="section-sub">النظام الوحيد المصمم من الأساس للسوق المصري — ليس مجرد ترجمة</p>
+    </div>
+    <div class="compliance-wrap">
+      <div class="compliance-list">
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">🧾</div>
+          <div class="compliance-text">
+            <strong>الفاتورة الإلكترونية (ETA)</strong>
+            <span>إصدار وإرسال الفواتير تلقائياً لمنظومة الفاتورة الإلكترونية لهيئة الضرائب — UUID، UUID، إشعار فوري بالقبول</span>
+          </div>
+        </div>
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">📊</div>
+          <div class="compliance-text">
+            <strong>ضريبة القيمة المضافة ١٤٪</strong>
+            <span>حساب تلقائي، قيد محاسبي تلقائي، إقرار شهري جاهز، إشعار بموعد التسليم</span>
+          </div>
+        </div>
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">✂️</div>
+          <div class="compliance-text">
+            <strong>ضريبة الخصم والإضافة</strong>
+            <span>معدلات حسب نوع الخدمة (مقاولات ٢٪، استشارات ١٠٪، إيجار ١٠٪)، تسجيل تلقائي في القيود</span>
+          </div>
+        </div>
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">📋</div>
+          <div class="compliance-text">
+            <strong>ضريبة الدخل — شرائح ٢٠٢٤</strong>
+            <span>حساب ضريبة الدخل الشهرية على الموظفين طبقاً لأحدث الشرائح مع الإعفاء الشخصي</span>
+          </div>
+        </div>
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">🏢</div>
+          <div class="compliance-text">
+            <strong>ضريبة دخل الشركات ٢٢.٥٪</strong>
+            <span>حساب الوعاء الضريبي، المصروفات غير الجائزة، الإقرار السنوي</span>
+          </div>
+        </div>
+        <div class="compliance-item reveal">
+          <div class="compliance-icon">🔒</div>
+          <div class="compliance-text">
+            <strong>التأمينات الاجتماعية</strong>
+            <span>حصة الموظف ١١٪ وحصة صاحب العمل ١٨.٧٥٪، قيد تلقائي في الرواتب</span>
+          </div>
+        </div>
+      </div>
+      <div class="compliance-visual reveal">
+        <div class="eta-badge">
+          <div class="eta-badge-title">✅ متصل بهيئة الضرائب المصرية</div>
+          <div class="eta-badge-val">ETA Connected</div>
+        </div>
+        <div class="eta-items">
+          <div class="eta-item"><span>ض.ق.م المعيارية</span><span class="eta-item-val">١٤٪</span></div>
+          <div class="eta-item"><span>ض.ق.م المخفضة</span><span class="eta-item-val">٥٪</span></div>
+          <div class="eta-item"><span>خصم وإضافة — مقاولات</span><span class="eta-item-val">٢٪</span></div>
+          <div class="eta-item"><span>خصم وإضافة — استشارات</span><span class="eta-item-val">١٠٪</span></div>
+          <div class="eta-item"><span>خصم وإضافة — إيجار</span><span class="eta-item-val">١٠٪</span></div>
+          <div class="eta-item"><span>ضريبة دخل شركات</span><span class="eta-item-val">٢٢.٥٪</span></div>
+          <div class="eta-item"><span>تأمينات — حصة الموظف</span><span class="eta-item-val">١١٪</span></div>
+          <div class="eta-item"><span>تأمينات — حصة صاحب العمل</span><span class="eta-item-val">١٨.٧٥٪</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI FEATURES ══ -->
+<section id="ai">
+  <div class="container rel">
+    <div class="text-center reveal">
+      <div class="section-badge">🤖 ذكاء اصطناعي</div>
+      <h2 class="section-title">أول ERP مصري<br><span class="blue">بالذكاء الاصطناعي الحقيقي</span></h2>
+      <p class="section-sub">ليس مجرد لوحة بيانات — النظام يفكر ويتوقع ويحذر قبل حدوث المشكلة</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 01</div>
+        <h3 class="ai-card-title">توقع المبيعات</h3>
+        <p class="ai-card-desc">يحلل ٦ أشهر من بيانات المبيعات ويتوقع الشهر القادم بدقة ٩١٪ باستخدام Prophet + XGBoost. يأخذ في الاعتبار الموسمية والجمعة ورمضان.</p>
+        <div class="ai-example">📈 توقع مبيعات مايو: ١.٨ مليون جنيه ± ١٢٪</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 02</div>
+        <h3 class="ai-card-title">ذكاء المخزون</h3>
+        <p class="ai-card-desc">يحسب معدل الاستهلاك اليومي ويحدد متى سينفد كل صنف. يقترح كمية إعادة الطلب المثلى (EOQ) ويكتشف المنتجات الراكدة.</p>
+        <div class="ai-example">⚠️ أرز بسمتي سينفد خلال ٦ أيام — اطلب ٢٤٠ كيس</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 03</div>
+        <h3 class="ai-card-title">كشف الشذوذ المحاسبي</h3>
+        <p class="ai-card-desc">يرصد الفواتير غير العادية، المدفوعات المكررة، الخصومات المفرطة، القيود في أوقات غير معتادة، وارتفاع المصروفات بشكل مشبوه.</p>
+        <div class="ai-example">🔴 ارتفاع ٣٢٠٪ في مصروفات نقل فرع الجيزة هذا الأسبوع</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 04</div>
+        <h3 class="ai-card-title">تنبيهات ذكية استباقية</h3>
+        <p class="ai-card-desc">يحذر قبل حدوث المشكلة: خطر نقص السيولة، تأخر التحصيلات، خطر الرواتب، مواعيد الضرائب، تركز الموردين.</p>
+        <div class="ai-example">⚡ السيولة ستنفد خلال ٢٣ يوم — حصّل الديون فوراً</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 05</div>
+        <h3 class="ai-card-title">مساعد ERP عربي</h3>
+        <p class="ai-card-desc">اسأل بالعربي واحصل على إجابات مباشرة من بيانات شركتك. يفهم المحاسبة المصرية والضرائب والعمليات.</p>
+        <div class="ai-example">💬 "كام مديونية عملاء القاهرة فوق ٩٠ يوم؟" ← ١٢٤,٠٠٠ جنيه</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-accent"></div>
+        <div class="ai-card-num">AI — 06</div>
+        <h3 class="ai-card-title">Approval Matrix الذكي</h3>
+        <p class="ai-card-desc">موافقات متعددة المستويات مع إشعارات فورية. فاتورة > ١٠٠ ألف تحتاج مدير ثم محاسب. خصم > ١٥٪ يحتاج مدير مبيعات.</p>
+        <div class="ai-example">📋 PO-1195: في انتظار موافقة المدير المالي ⏰ ٢٢ ساعة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INDUSTRIES ══ -->
+<section style="background:linear-gradient(180deg,transparent,rgba(11,22,40,.4),transparent)">
+  <div class="container rel">
+    <div class="text-center reveal">
+      <div class="section-badge">🏢 القطاعات</div>
+      <h2 class="section-title">يناسب كل قطاع</h2>
+      <p class="section-sub">نظام واحد يتكيف مع طبيعة كل صناعة</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card reveal">
+        <div class="industry-icon">🚚</div>
+        <div class="industry-name">شركات التوزيع</div>
+        <div class="industry-desc">GPS، عربيات توزيع، مسارات، بيع مباشر</div>
+      </div>
+      <div class="industry-card reveal">
+        <div class="industry-icon">🏭</div>
+        <div class="industry-name">المصانع</div>
+        <div class="industry-desc">أوامر إنتاج، تكلفة منتج، مواد خام</div>
+      </div>
+      <div class="industry-card reveal">
+        <div class="industry-icon">🏗️</div>
+        <div class="industry-name">شركات المقاولات</div>
+        <div class="industry-desc">تكاليف مشاريع، مراحل، مقايسات</div>
+      </div>
+      <div class="industry-card reveal">
+        <div class="industry-icon">🏥</div>
+        <div class="industry-name">المستشفيات والعيادات</div>
+        <div class="industry-desc">مرضى، مواعيد، صيدلية، فواتير طبية</div>
+      </div>
+      <div class="industry-card reveal">
+        <div class="industry-icon">🏦</div>
+        <div class="industry-name">القطاع البنكي</div>
+        <div class="industry-desc">عمليات مصرفية، تسويات، تقارير</div>
+      </div>
+      <div class="industry-card reveal">
+        <div class="industry-icon">🏪</div>
+        <div class="industry-name">سلاسل التجزئة</div>
+        <div class="industry-desc">POS، فروع متعددة، مخزون مركزي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="pricing">
+  <div class="container rel">
+    <div class="text-center reveal">
+      <div class="section-badge">💳 الأسعار</div>
+      <h2 class="section-title">أسعار واضحة<br>بدون مفاجآت</h2>
+      <p class="section-sub">كل خطة تشمل إعداد مجاني + تدريب + دعم فني</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price" style="color:var(--muted)">٨٠٠</div>
+        <div class="plan-period">جنيه / شهرياً</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>حتى ٥ مستخدمين</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>٤ وحدات أساسية</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>الفاتورة الإلكترونية</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>دعم بريد إلكتروني</div>
+          <div class="plan-feature disabled"><span class="plan-feature-icon">✗</span>الذكاء الاصطناعي</div>
+          <div class="plan-feature disabled"><span class="plan-feature-icon">✗</span>تتبع GPS</div>
+        </div>
+        <button class="btn-plan btn-plan-outline" onclick="scrollToContact()">ابدأ الآن</button>
+      </div>
+
+      <div class="pricing-card popular reveal">
+        <div class="popular-badge">⭐ الأكثر طلباً</div>
+        <div class="plan-name">Professional</div>
+        <div class="plan-price" style="color:var(--blue-lt)">٢٢٠٠</div>
+        <div class="plan-period">جنيه / شهرياً</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>حتى ١٥ مستخدماً</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>٨ وحدات كاملة</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>الفاتورة الإلكترونية</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>AI أساسي</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>دعم مباشر</div>
+          <div class="plan-feature disabled"><span class="plan-feature-icon">✗</span>تتبع GPS أسطول</div>
+        </div>
+        <button class="btn-plan btn-plan-primary" onclick="scrollToContact()">ابدأ مجاناً ١٤ يوم</button>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price" style="color:var(--gold-lt)">٤٥٠٠</div>
+        <div class="plan-period">جنيه / شهرياً</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>حتى ٣٠ مستخدماً</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>١٢ وحدة متكاملة</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>AI كامل</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>GPS أسطول</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>Approval Matrix</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>دعم على مدار الساعة</div>
+        </div>
+        <button class="btn-plan btn-plan-outline" onclick="scrollToContact()">احجز عرضاً</button>
+      </div>
+
+      <div class="pricing-card reveal" style="border-color:rgba(168,85,247,.2)">
+        <div class="plan-name" style="color:#a855f7">Enterprise Plus</div>
+        <div class="plan-price" style="color:#a855f7">تسعير مخصص</div>
+        <div class="plan-period">حسب الاحتياجات</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>مستخدمون غير محدودون</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>١٤ وحدة + مخصصات</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>On-Premise أو Cloud</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>AI مخصص</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>مدير حساب مخصص</div>
+          <div class="plan-feature"><span class="plan-feature-icon">✓</span>SLA مضمون</div>
+        </div>
+        <button class="btn-plan btn-plan-outline" style="border-color:rgba(168,85,247,.3);color:#c084fc" onclick="scrollToContact()">تواصل معنا</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:24px">
+      ✓ إعداد مجاني  &nbsp;·&nbsp;  ✓ تدريب مجاني  &nbsp;·&nbsp;  ✓ دعم فني مستمر  &nbsp;·&nbsp;  ✓ لا رسوم إخفاء
+    </p>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section style="background:linear-gradient(180deg,transparent,rgba(11,22,40,.5),transparent)">
+  <div class="container rel">
+    <div class="text-center reveal">
+      <div class="section-badge">💬 آراء العملاء</div>
+      <h2 class="section-title">يثق بنا رواد الأعمال</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">قبل BE Unlimited كانت المحاسبة كابوس. دلوقتي القيود بتترحل لوحدها، والميزان بييجي بضغطة. وفّرنا ٣ أيام شغل في الشهر.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">خ</div>
+          <div>
+            <div class="testimonial-name">خالد أحمد</div>
+            <div class="testimonial-role">مدير مالي — شركة النيل للتوزيع</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">الـ GPS على عربيات التوزيع غيّر كل حاجة. بشوف السائقين في الخريطة لحظة بلحظة، والتوصيلات اتضاعفت في أسبوعين.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">أ</div>
+          <div>
+            <div class="testimonial-name">أشرف حسن</div>
+            <div class="testimonial-role">مدير عمليات — شركة الدلتا للمقاولات</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">الفاتورة الإلكترونية بقت زرار واحد. النظام بيبعت لـ ETA تلقائياً ويجيب الـ UUID. مفيش أسهل من كده.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">م</div>
+          <div>
+            <div class="testimonial-name">د. منى علي</div>
+            <div class="testimonial-role">مديرة — مستشفى النور الطبية</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section rel">
+  <div class="cta-box">
+    <div class="cta-box-glow"></div>
+    <div class="rel">
+      <h2 class="cta-title">جاهز تحول شركتك<br><span class="blue">لمستوى Enterprise؟</span></h2>
+      <p class="cta-sub">١٤ يوم تجربة مجانية. لا بطاقة ائتمان مطلوبة.<br>فريق الإعداد موجود لمساعدتك خطوة بخطوة.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn-primary" style="font-size:16px;padding:16px 36px">🚀 ابدأ التجربة المجانية</a>
+        <a href="https://wa.me/201000000000" class="btn-secondary" target="_blank">💬 تواصل واتساب الآن</a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item">🔒 <span>آمن ومشفر</span></div>
+        <div class="cta-trust-item">🇪🇬 <span>متوافق ضرائب مصر</span></div>
+        <div class="cta-trust-item">☁️ <span>Cloud أو On-Premise</span></div>
+        <div class="cta-trust-item">🎧 <span>دعم ٢٤/٧</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEAD FORM ══ -->
+<section class="lead-section" id="contact">
+  <div class="container rel" style="padding-top:80px;padding-bottom:80px">
+    <div class="lead-grid">
+      <div class="reveal">
+        <div class="section-badge">📞 تواصل معنا</div>
+        <h2 class="section-title" style="font-size:clamp(24px,3.5vw,40px)">احجز عرضك المجاني<br><span class="gold">الآن</span></h2>
+        <p class="section-sub" style="margin-bottom:32px">فريق متخصص سيتواصل معك خلال ٢٤ ساعة لتحديد موعد العرض وتخصيص النظام لاحتياجات شركتك.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+            <span style="width:36px;height:36px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✓</span>
+            <span style="color:var(--muted)">عرض تجريبي مخصص لقطاعك وحجم شركتك</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+            <span style="width:36px;height:36px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✓</span>
+            <span style="color:var(--muted)">تحليل احتياجاتك وعرض الحل المناسب</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+            <span style="width:36px;height:36px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✓</span>
+            <span style="color:var(--muted)">عرض سعر مخصص واضح بدون رسوم مخفية</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+            <span style="width:36px;height:36px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✓</span>
+            <span style="color:var(--muted)">بيانات تجريبية جاهزة من قطاعك تبدأ بيها فوراً</span>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap">
+          <a href="https://wa.me/201000000000" target="_blank" style="display:flex;align-items:center;gap:7px;color:var(--green);font-size:13px;font-weight:700;text-decoration:none">
+            <span style="font-size:18px">💬</span> واتساب مباشر
+          </a>
+          <a href="tel:+201000000000" style="display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:600;text-decoration:none">
+            <span style="font-size:16px">📞</span> ٠١٠٠٠-٠٠٠-٠٠٠
+          </a>
+          <a href="mailto:sales@be-unlimited.com" style="display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:600;text-decoration:none">
+            <span style="font-size:16px">📧</span> sales@be-unlimited.com
+          </a>
+        </div>
+      </div>
+      <div class="lead-form reveal">
+        <div class="form-title">احجز عرضك الآن</div>
+        <p class="form-sub">سنتواصل معك خلال ٢٤ ساعة</p>
+        <div id="leadForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">الاسم الكامل *</label>
+              <input type="text" class="form-input" id="fname" placeholder="محمد أحمد">
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم الهاتف *</label>
+              <input type="tel" class="form-input" id="fphone" placeholder="01x xxxx xxxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-input" id="femail" placeholder="name@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">اسم الشركة *</label>
+            <input type="text" class="form-input" id="fcompany" placeholder="شركة ...">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">القطاع</label>
+              <select class="form-select" id="fsector">
+                <option value="">اختر القطاع</option>
+                <option>توزيع ومبيعات مباشرة</option>
+                <option>مصانع وتصنيع</option>
+                <option>مقاولات وإنشاءات</option>
+                <option>مستشفيات وصحة</option>
+                <option>بنوك وتمويل</option>
+                <option>تجارة وتجزئة</option>
+                <option>خدمات</option>
+                <option>أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">عدد الموظفين</label>
+              <select class="form-select" id="fsize">
+                <option value="">اختر الحجم</option>
+                <option>أقل من ١٠</option>
+                <option>١٠ — ٥٠</option>
+                <option>٥٠ — ٢٠٠</option>
+                <option>أكثر من ٢٠٠</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ملاحظات أو احتياجات خاصة</label>
+            <input type="text" class="form-input" id="fnotes" placeholder="أي تفاصيل إضافية...">
+          </div>
+          <button class="form-submit" onclick="submitLead()">🚀 احجز عرضي المجاني الآن</button>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px">
+            بالضغط توافق على <a href="#" style="color:var(--blue-lt)">سياسة الخصوصية</a>
+          </p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div style="font-size:48px;margin-bottom:16px">✅</div>
+          <div style="font-size:18px;font-weight:900;margin-bottom:8px">تم استلام طلبك!</div>
+          <div style="font-size:13px;color:var(--muted)">سيتواصل معك فريقنا خلال ٢٤ ساعة لتحديد موعد العرض</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container rel">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-name">BE unlimited ERP</div>
+          <p class="footer-brand-desc">منصة إدارة الأعمال الذكية للشركات المصرية — محاسبة، مخازن، مبيعات، أسطول، موارد بشرية بالذكاء الاصطناعي.</p>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <div class="footer-badge gold">ETA متوافق</div>
+          <div class="footer-badge blue">ISO 27001</div>
+          <div class="footer-badge">Cloud + On-Prem</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">المنتج</div>
+        <div class="footer-links">
+          <a href="#modules" class="footer-link">الوحدات</a>
+          <a href="#ai" class="footer-link">الذكاء الاصطناعي</a>
+          <a href="#compliance" class="footer-link">الامتثال الضريبي</a>
+          <a href="#pricing" class="footer-link">الأسعار</a>
+          <a href="#" class="footer-link">الميزات الجديدة</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">القطاعات</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">شركات التوزيع</a>
+          <a href="#" class="footer-link">المصانع</a>
+          <a href="#" class="footer-link">المقاولات</a>
+          <a href="#" class="footer-link">المستشفيات</a>
+          <a href="#" class="footer-link">البنوك</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">الشركة</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">من نحن</a>
+          <a href="#contact" class="footer-link">تواصل معنا</a>
+          <a href="#" class="footer-link">وظائف</a>
+          <a href="#" class="footer-link">الدعم الفني</a>
+          <a href="#" class="footer-link">سياسة الخصوصية</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ٢٠٢٦ BE Unlimited ERP — جميع الحقوق محفوظة</span>
+      <span>صُنع بـ ❤️ في مصر</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+// ── Navbar scroll effect ──────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 50
+    ? 'rgba(3,8,15,.97)' : 'rgba(3,8,15,.85)';
+});
+
+// ── Hero chart bars ──────────────────────────────────────
+const data = [62,71,68,85,79,100];
+const container = document.getElementById('heroBars');
+const months = ['نوف','ديس','يناير','فبر','مارس','أبريل'];
+data.forEach((v,i) => {
+  const d = document.createElement('div');
+  d.style.cssText = `flex:1;display:flex;flex-direction:column;align-items:center;gap:3px`;
+  const b = document.createElement('div');
+  b.className = 'chart-bar bar-b';
+  b.style.cssText = `height:0;width:100%;border-radius:3px 3px 0 0;transition:height 1.2s cubic-bezier(.25,1,.5,1) ${i*0.08}s`;
+  const l = document.createElement('div');
+  l.style.cssText = `font-size:9px;color:var(--muted);text-align:center`;
+  l.textContent = months[i];
+  d.appendChild(b); d.appendChild(l);
+  container.appendChild(d);
+  setTimeout(() => b.style.height = (v/100*70) + 'px', 500 + i*80);
+});
+
+// ── Ticker ───────────────────────────────────────────────
+const tickerItems = [
+  "✅ فاتورة INV-4821 — ٤٨,٦٠٠ جنيه — تم الترحيل",
+  "🚚 TRK-15 أكمل ١٨ توصيلة — منطقة الجيزة",
+  "📦 تنبيه: مخزون أرز بسمتي — ١٢ كيس متبقي",
+  "📈 AI: توقع نمو مبيعات مايو ١٨.٤٪",
+  "✅ موافقة PO-1195 — أشرف حسن — ١٢٢,٠٠٠ جنيه",
+  "🔔 موعد ض.ق.م — ١٥ مايو — ٥ أيام متبقية",
+  "👥 صرف رواتب أبريل — ٢٤٠ موظف — ١.٨ مليون جنيه",
+  "🟢 TRK-01 وصل — توصيلة لشركة النيل — مكتملة",
+];
+const tickerEl = document.getElementById('ticker');
+const full = [...tickerItems, ...tickerItems];
+tickerEl.innerHTML = full.map(t =>
+  `<span class="ticker-item"><span class="ticker-dot"></span>${t}</span>`
+).join('');
+
+// ── Scroll reveal ────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Count-up for stats
+      const val = e.target.querySelector('[data-target]');
+      if(val) countUp(val);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Count up ─────────────────────────────────────────────
+function countUp(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.textContent.includes('٪') ? '٪' : '+';
+  const dur = 1800;
+  const start = Date.now();
+  const tick = () => {
+    const progress = Math.min((Date.now() - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const cur = Math.round(ease * target);
+    el.textContent = cur + (progress < 1 ? '' : suffix);
+    if(progress < 1) requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+// ── Form submit ──────────────────────────────────────────
+function submitLead() {
+  const name = document.getElementById('fname').value;
+  const phone = document.getElementById('fphone').value;
+  const company = document.getElementById('fcompany').value;
+
+  if(!name || !phone || !company) {
+    alert('الرجاء ملء الحقول المطلوبة (الاسم، الهاتف، الشركة)');
+    return;
+  }
+
+  // WhatsApp integration
+  const msg = `مرحباً، أريد عرضاً لنظام BE Unlimited ERP
+الاسم: ${name}
+الشركة: ${company}
+الهاتف: ${phone}
+القطاع: ${document.getElementById('fsector').value}
+الحجم: ${document.getElementById('fsize').value}`;
+
+  const waUrl = `https://wa.me/201000000000?text=${encodeURIComponent(msg)}`;
+
+  // Show success
+  document.getElementById('leadForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+
+  // Open WhatsApp after delay
+  setTimeout(() => window.open(waUrl, '_blank'), 1200);
+}
+
+function scrollToContact() {
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMobileMenu() {
+  // Simple mobile menu toggle
+  const links = document.querySelector('.nav-links');
+  const cta = document.querySelector('.nav-cta');
+  if(links) { links.style.display = links.style.display === 'flex' ? 'none' : 'flex'; }
+}
+
+// ── Smooth scroll ────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

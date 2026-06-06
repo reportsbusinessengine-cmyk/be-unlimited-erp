@@ -1,0 +1,30 @@
+# Prometheus Configuration — BE Unlimited ERP
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    system: "be_unlimited_erp"
+    environment: "production"
+
+scrape_configs:
+  # FastAPI Application
+  - job_name: "be_unlimited_api"
+    static_configs:
+      - targets: ["api:8000"]
+    metrics_path: "/monitoring/metrics"
+    scrape_interval: 10s
+
+  # Redis
+  - job_name: "redis"
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+
+  # PostgreSQL
+  - job_name: "postgresql"
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  # Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

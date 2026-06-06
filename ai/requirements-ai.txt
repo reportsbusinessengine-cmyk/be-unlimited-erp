@@ -1,0 +1,26 @@
+# BE Unlimited ERP — AI Layer Dependencies
+# pip install -r requirements-ai.txt
+
+# ── Core ML ────────────────────────────────────────────────
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+scipy==1.13.0
+
+# ── Forecasting ───────────────────────────────────────────
+prophet==1.1.5           # Facebook Prophet (time series)
+xgboost==2.0.3           # Gradient Boosting
+statsmodels==0.14.2      # Statistical models
+
+# ── Monitoring ────────────────────────────────────────────
+prometheus-client==0.20.0
+sentry-sdk[fastapi]==2.5.0
+psutil==5.9.8
+
+# ── HTTP Client (Claude API) ──────────────────────────────
+httpx==0.27.0
+anthropic==0.28.0        # Official Anthropic SDK
+
+# ── Async ─────────────────────────────────────────────────
+asyncio==3.4.3
+aiofiles==23.2.1

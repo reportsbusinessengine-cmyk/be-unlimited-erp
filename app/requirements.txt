@@ -1,0 +1,43 @@
+# BE Unlimited ERP — Python Dependencies
+# Install: pip install -r requirements.txt
+
+# ── Web Framework ──────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.0
+
+# ── Database ───────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.30
+asyncpg>=0.29.0              # async PostgreSQL driver
+alembic==1.13.1              # database migrations
+
+# ── Auth & Security ────────────────────────────────────────
+python-jose[cryptography]==3.3.0   # JWT
+passlib[bcrypt]==1.7.4             # password hashing
+python-multipart==0.0.9
+
+# ── Configuration ──────────────────────────────────────────
+pydantic>=2.7.1
+pydantic-settings==2.3.0
+python-dotenv==1.0.1
+
+# ── Caching / Sessions ─────────────────────────────────────
+redis==5.0.4
+aioredis==2.0.1
+
+# ── Email ──────────────────────────────────────────────────
+fastapi-mail==1.4.1
+
+# ── HTTP Client (ETA e-invoice, external APIs) ─────────────
+httpx==0.27.0
+
+# ── Excel / PDF Export ────────────────────────────────────
+openpyxl==3.1.2
+reportlab==4.2.0
+
+# ── Date / Time ────────────────────────────────────────────
+python-dateutil==2.9.0
+
+# ── Testing ────────────────────────────────────────────────
+pytest==8.2.0
+pytest-asyncio==0.23.7
+httpx==0.27.0                # async test client

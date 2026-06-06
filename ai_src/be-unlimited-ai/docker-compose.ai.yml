@@ -1,0 +1,77 @@
+# BE Unlimited ERP — AI + Monitoring Stack
+# docker compose -f docker-compose.ai.yml up -d
+
+version: "3.9"
+
+services:
+
+  # ── Prometheus ───────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: be_prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.enable-lifecycle"
+
+  # ── Grafana ──────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:10.4.0
+    container_name: be_grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASS:-admin123}
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SERVER_ROOT_URL: "https://monitoring.be-unlimited.com"
+      GF_INSTALL_PLUGINS: "grafana-clock-panel,grafana-worldmap-panel"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+
+  # ── Redis Exporter (for Redis metrics in Grafana) ────────
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.61.0
+    container_name: be_redis_exporter
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: "redis:6379"
+      REDIS_PASSWORD: ${REDIS_PASS:-redispass}
+    ports:
+      - "9121:9121"
+
+  # ── Postgres Exporter ────────────────────────────────────
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.15.0
+    container_name: be_postgres_exporter
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: "postgresql://${DB_USER:-postgres}:${DB_PASS:-strongpass}@db:5432/be_unlimited?sslmode=disable"
+    ports:
+      - "9187:9187"
+
+  # ── Flower (Celery Monitoring) ───────────────────────────
+  flower:
+    image: mher/flower:2.0
+    container_name: be_flower
+    restart: unless-stopped
+    environment:
+      CELERY_BROKER_URL: "redis://:${REDIS_PASS:-redispass}@redis:6379/0"
+      FLOWER_BASIC_AUTH: "admin:${FLOWER_PASS:-flowerpass}"
+    ports:
+      - "5555:5555"
+    command: celery flower --broker=redis://:${REDIS_PASS:-redispass}@redis:6379/0
+
+volumes:
+  prometheus_data:
+  grafana_data:
